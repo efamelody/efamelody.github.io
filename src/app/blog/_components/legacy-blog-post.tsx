@@ -1,17 +1,9 @@
 import Link from "next/link";
-import { blogPosts } from "@/data/blog";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { notFound } from "next/navigation";
+import { BlogPost } from "@/types";
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
-}
-
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
-  if (!post) notFound();
-
+export function LegacyBlogPost({ post }: { post: BlogPost }) {
   return (
     <main className="min-h-screen pt-32 pb-20 px-6">
       <article className="max-w-3xl mx-auto">

@@ -39,6 +39,7 @@ const caveat = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://efamelody.github.io"),
   title: "Efa's Portfolio",
   description:
     "Computer Science graduate from the University of Sheffield. Building projects with code & curiosity.",

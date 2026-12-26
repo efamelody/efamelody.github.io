@@ -43,8 +43,59 @@ const config: Config = {
         border: "var(--border)",
         card: "var(--card)",
         "card-foreground": "var(--card-foreground)",
+        // Y2K blog palette, namespaced so it never collides with the
+        // portfolio's pink/muted/accent tokens.
+        y2k: {
+          ink: "#3A2464",
+          surface: "#FDF8FF",
+          muted: "#6B5596",
+          accent: "#B81F92",
+          line: "#3A2464",
+          pink: {
+            DEFAULT: "#FF92D0",
+            soft: "#FFD6F0",
+          },
+          lilac: {
+            DEFAULT: "#B99CFF",
+            soft: "#E8DDFF",
+          },
+          sky: {
+            DEFAULT: "#8FD6FF",
+            soft: "#D9F2FF",
+          },
+          mint: {
+            DEFAULT: "#8BE3C4",
+            soft: "#D7F8ED",
+          },
+          butter: {
+            DEFAULT: "#FFE58A",
+            soft: "#FFF4C9",
+          },
+        },
+      },
+      boxShadow: {
+        "y2k-retro-xs": "2px 2px 0 0 rgba(58, 36, 100, 0.3)",
+        "y2k-retro-sm": "3px 3px 0 0 rgba(58, 36, 100, 0.3)",
+        "y2k-retro": "5px 5px 0 0 rgba(58, 36, 100, 0.3)",
+        "y2k-retro-lg": "7px 7px 0 0 rgba(58, 36, 100, 0.3)",
       },
       fontFamily: {
+        "y2k-display": [
+          "var(--font-pixelify)",
+          "Trebuchet MS",
+          "sans-serif",
+        ],
+        "y2k-pixel": [
+          "var(--font-silkscreen)",
+          "ui-monospace",
+          "monospace",
+        ],
+        "y2k-sans": [
+          "var(--font-quicksand)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         heading: [
           "var(--font-heading)",
           "Helvetica Neue",

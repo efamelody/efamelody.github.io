@@ -51,8 +51,13 @@ src/
     page.tsx            # Home page: section order
     globals.css         # Design tokens (CSS variables) + base styles
     blog/
-      page.tsx          # Blog index
-      [slug]/page.tsx   # Blog post
+      layout.tsx        # Blog fonts + scoped Y2K stylesheet
+      blog.css          # Y2K design system, scoped under .y2k-blog
+      page.tsx          # Y2K blog index (Blogger posts, pre-rendered)
+      [id]/page.tsx     # Blogger post by ID + legacy markdown posts
+      _components/      # Y2K blog UI components
+      _lib/             # Blogger API client + post helpers
+  app/fonts/            # Self-hosted woff2 fonts (portfolio + blog)
   components/           # UI components (Navbar, Hero, PortfolioGrid, ...)
   data/
     portfolio.ts        # All project and experience content
@@ -88,10 +93,34 @@ All portfolio content lives in `src/data/portfolio.ts` as a typed
 To add a project, append an entry to `projects` and drop its screenshot into
 `public/img/portfolio/`.
 
+## Blog
+
+`/blog` is a Y2K-styled blog front end that pulls posts from Blogger at build
+time, so it works with the static GitHub Pages export (no runtime API routes).
+Post pages are pre-rendered at `/blog/<blogger-post-id>`; the original three
+markdown posts in `src/data/blog.ts` are untouched and stay reachable at their
+existing `/blog/<slug>` URLs.
+
+Build-time environment variables (set as GitHub repository secrets, never
+committed):
+
+| Variable          | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `BLOGGER_API_KEY` | Blogger API v3 key (server-side/build only)              |
+| `BLOGGER_BLOG_ID` | Numeric Blogger blog ID                                  |
+
+When publishing a new post on Blogger, `.github/workflows/deploy.yml` can be
+triggered instantly through a `repository_dispatch` event of type
+`blogger-publish`. `scripts/blogger-publish-trigger.gs` is a Google Apps
+Script that polls Blogger every five minutes and fires that event from a
+time-driven trigger; see the header of that file for setup steps (script
+properties + `installTrigger`).
+
 ## Deployment
 
 GitHub Actions (`.github/workflows/deploy.yml`) builds the site and publishes
-the `out/` directory to GitHub Pages on every push to `main`.
+the `out/` directory to GitHub Pages on every push to `main`, every
+`repository_dispatch` (`blogger-publish`), and manual `workflow_dispatch`.
 
 ## Legacy
 

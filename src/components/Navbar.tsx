@@ -19,6 +19,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isY2kBlog =
+    pathname === "/blog" ||
+    pathname === "/blog.html" ||
+    /^\/blog\/\d+(?:\.html)?\/?$/.test(pathname);
   const scrollTo = useSmoothScroll();
 
   useEffect(() => {
@@ -26,6 +30,8 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (isY2kBlog) return null;
 
   const renderNavLink = (link: (typeof NAV_LINKS)[number]) => {
     const isRouteLink = link.isRoute || !isHome;

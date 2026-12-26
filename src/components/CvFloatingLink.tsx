@@ -8,19 +8,23 @@ import { ArrowUpRight, FileText } from "lucide-react";
 export default function CvFloatingLink() {
   const pathname = usePathname();
   const isCvPage = pathname === "/cv" || pathname === "/cv.html";
+  const isY2kBlog =
+    pathname === "/blog" ||
+    pathname === "/blog.html" ||
+    /^\/blog\/\d+(?:\.html)?\/?$/.test(pathname);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (isCvPage) return;
+    if (isCvPage || isY2kBlog) return;
 
     const onScroll = () => setVisible(window.scrollY > 360);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isCvPage]);
+  }, [isCvPage, isY2kBlog]);
 
-  if (isCvPage) return null;
+  if (isCvPage || isY2kBlog) return null;
 
   return (
     <Link
