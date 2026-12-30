@@ -55,13 +55,17 @@ function StoryCard({ story }: { story: TravelStory }) {
 
       {story.contentHtml ? (
         <div
-          className="prose prose-y2k mt-4 max-w-none [&_figcaption]:hidden [&_img]:hidden"
+          className="prose prose-y2k mt-4 max-w-none"
           dangerouslySetInnerHTML={{ __html: story.contentHtml }}
         />
+      ) : story.summary ? (
+        <p className="mt-3 leading-7 text-y2k-muted">{story.summary}</p>
       ) : (
-        story.summary && (
-          <p className="mt-3 leading-7 text-y2k-muted">{story.summary}</p>
-        )
+        <p className="mt-3 leading-7 text-y2k-muted">
+          {story.images.length > 0
+            ? "Photo stop — the photos are in the polaroids above."
+            : "No notes for this stop yet."}
+        </p>
       )}
 
       <footer className="mt-5 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-y2k-ink/30 pt-4">

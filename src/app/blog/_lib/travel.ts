@@ -687,6 +687,33 @@ function resolveCities(
   });
 }
 
+function buildScrapbookContentHtml(html: string): string {
+  const source = (html ?? "").trim();
+  if (!source) return "";
+
+  let cleaned = source
+    .replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<figure\b[^>]*>[\s\S]*?<\/figure\s*>/gi, " ")
+    .replace(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption\s*>/gi, " ")
+    .replace(/<img\b[^>]*>/gi, "")
+    .replace(/<\/?div\b[^>]*>/gi, " ")
+    .replace(/<br\s*\/?>/gi, " ");
+
+  for (let pass = 0; pass < 3; pass += 1) {
+    const next = cleaned
+      .replace(
+        /<(span|strong|em|b|i|u|a)\b[^>]*>(?:\s|&nbsp;|&#160;)*<\/\1\s*>/gi,
+        " ",
+      )
+      .replace(/<p\b[^>]*>(?:\s|&nbsp;|&#160;)*<\/p\s*>/gi, " ");
+    if (next === cleaned) break;
+    cleaned = next;
+  }
+
+  if (!toPlainText(cleaned)) return "";
+  return cleaned.trim();
+}
+
 function toTravelStory(
   post: BloggerPost,
   place: ParsedTravelPlace,
@@ -707,7 +734,7 @@ function toTravelStory(
     visitDateLabel: visit?.label ?? publishedLabel,
     readingMinutes: getReadingMinutes(content),
     url: post.url ?? "",
-    contentHtml: content,
+    contentHtml: buildScrapbookContentHtml(content),
     images,
     coverImageUrl: images[0]?.url ?? null,
     cities: resolveCities(post, place),
