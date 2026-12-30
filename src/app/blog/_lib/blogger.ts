@@ -16,6 +16,13 @@ export interface BloggerAuthor {
   image?: BloggerImage;
 }
 
+export interface BloggerLocation {
+  name?: string;
+  lat?: number;
+  lng?: number;
+  span?: string;
+}
+
 export interface BloggerPost {
   id: string;
   published: string;
@@ -28,6 +35,7 @@ export interface BloggerPost {
   replies?: { totalItems?: string; selfLink?: string };
   labels?: string[];
   images?: BloggerImage[];
+  location?: BloggerLocation;
   etag?: string;
 }
 
@@ -72,8 +80,16 @@ export function isBloggerConfigured(): boolean {
 }
 
 async function requestBlogger(path: string): Promise<Response> {
+  const url = `${BLOGGER_API_ROOT}${path}`;
   try {
-    return await fetch(`${BLOGGER_API_ROOT}${path}`, {
+    if (process.env.NODE_ENV === "development") {
+      return await fetch(url, {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+    }
+
+    return await fetch(url, {
       headers: { Accept: "application/json" },
       next: { revalidate: false },
     });

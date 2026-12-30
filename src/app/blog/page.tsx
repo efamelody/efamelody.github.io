@@ -10,8 +10,9 @@ import {
   RetroDisc,
 } from "./_components/y2k-decor";
 import { Y2kBlogShell } from "./_components/y2k-blog-shell";
-import { getAllPosts, getBlogInfo, isBloggerConfigured } from "./_lib/blogger";
+import { getBlogInfo, isBloggerConfigured } from "./_lib/blogger";
 import { toPostSummary } from "./_lib/post-utils";
+import { getRegularPosts } from "./_lib/travel";
 
 const FALLBACK_SITE_NAME = "My Blog";
 const FALLBACK_DESCRIPTION =
@@ -67,17 +68,18 @@ function ToolbarIcon({
 }
 
 export default async function BlogPage() {
-  const [blog, posts] = await Promise.all([getBlogInfo(), getAllPosts()]);
-  const summaries = posts.items.map(toPostSummary);
+  const [blog, blogPosts] = await Promise.all([
+    getBlogInfo(),
+    getRegularPosts(),
+  ]);
+  const summaries = blogPosts.map(toPostSummary);
   const [featured, ...rest] = summaries;
   const configured = isBloggerConfigured();
 
   const siteName = blog?.name?.trim() || FALLBACK_SITE_NAME;
   const description = blog?.description?.trim() || FALLBACK_DESCRIPTION;
   const originalSiteUrl = blog?.url?.trim();
-  const totalItems = blog?.posts?.totalItems;
-  const postCount =
-    typeof totalItems === "number" && totalItems > 0 ? totalItems : undefined;
+  const postCount = summaries.length > 0 ? summaries.length : undefined;
   const heroFile = `${
     siteName
       .toLowerCase()

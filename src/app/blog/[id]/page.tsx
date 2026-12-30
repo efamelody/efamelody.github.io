@@ -10,8 +10,6 @@ import {
   getPostImageUrl,
 } from "../_lib/post-utils";
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const legacyParams = blogPosts.map((post) => ({ id: post.slug }));
   const { items } = await getAllPosts();

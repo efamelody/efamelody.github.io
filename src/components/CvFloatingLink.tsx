@@ -11,6 +11,7 @@ export default function CvFloatingLink() {
   const isY2kBlog =
     pathname === "/blog" ||
     pathname === "/blog.html" ||
+    /^\/blog\/travel(?:\.html)?(?:\/[^/]+(?:\.html)?)?\/?$/.test(pathname) ||
     /^\/blog\/\d+(?:\.html)?\/?$/.test(pathname);
   const [visible, setVisible] = useState(false);
 

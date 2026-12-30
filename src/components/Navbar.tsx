@@ -22,6 +22,7 @@ export default function Navbar() {
   const isY2kBlog =
     pathname === "/blog" ||
     pathname === "/blog.html" ||
+    /^\/blog\/travel(?:\.html)?(?:\/[^/]+(?:\.html)?)?\/?$/.test(pathname) ||
     /^\/blog\/\d+(?:\.html)?\/?$/.test(pathname);
   const scrollTo = useSmoothScroll();
 

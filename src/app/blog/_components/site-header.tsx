@@ -32,6 +32,9 @@ export async function SiteHeader() {
           <Link href="/blog" className="retro-tab" data-tone="pink">
             Home
           </Link>
+          <Link href="/blog/travel" className="retro-tab" data-tone="sky">
+            Travel
+          </Link>
           <Link href="/" className="retro-tab" data-tone="lilac">
             <span aria-hidden="true">←</span> Portfolio
           </Link>
